@@ -1,4 +1,4 @@
-from app.services.embedding_service import get_embedding
+from app.services.embedding_service import get_embeddings_pair
 from sklearn.metrics.pairwise import cosine_similarity
 from app.services.skill_service import extract_skills
 from app.services.skill_gap_service import get_skill_gap
@@ -6,11 +6,11 @@ from app.services.feedback_service import generate_feedback
 
 def analyze_resume(resume_text: str, jd_text: str, analysis_mode: str = "Full Analysis", job_level: str = "Senior"):
     # 1. Similarity Score
-    resume_emb = get_embedding(resume_text)
-    jd_emb = get_embedding(jd_text)
+    resume_emb, jd_emb = get_embeddings_pair(resume_text, jd_text)
     
     score = cosine_similarity([resume_emb], [jd_emb])[0][0]
     match_score = round(score * 100, 2)
+
 
     # 2. Skill Extraction & Gap Analysis
     resume_skills = extract_skills(resume_text)

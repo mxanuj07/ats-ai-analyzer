@@ -1,0 +1,28 @@
+# Backend dependencies for ATS AI Analyzer
+# Note: sentence-transformers was replaced by scikit-learn (TF-IDF) due to Windows DLL issues
+
+fastapi==0.135.1
+uvicorn==0.42.0
+starlette==0.52.0
+
+# PDF & File parsing
+PyPDF2==3.0.1
+python-multipart==0.0.22
+
+# ML / NLP (lightweight - no GPU required)
+scikit-learn==1.7.2
+numpy==2.2.6
+
+# OpenAI
+openai==2.29.0
+
+# Config
+python-dotenv==1.2.2
+
+# HTTP / Async
+httpx==0.28.1
+anyio==4.12.1
+
+# Validation
+pydantic==2.12.5
+pydantic_core==2.41.5
