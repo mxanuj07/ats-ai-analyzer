@@ -16,8 +16,9 @@ env/
 
 # Environment variables
 .env
-.env.*
-*.env
+.env.local
+.env.production
+# Note: .env.example is intentionally NOT ignored (it's a safe template)
 
 # IDE
 .vscode/
